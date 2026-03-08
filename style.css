@@ -1,0 +1,141 @@
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#000000,#1a1a1a,#000000);
+font-family:Segoe UI;
+overflow:hidden;
+}
+
+/* Heart */
+
+.heart{
+position:relative;
+width:150px;
+height:150px;
+background:red;
+transform:rotate(-45deg);
+cursor:pointer;
+animation:beat 1.5s infinite;
+}
+
+.heart:before,
+.heart:after{
+content:"";
+position:absolute;
+width:150px;
+height:150px;
+background:red;
+border-radius:50%;
+}
+
+.heart:before{
+top:-75px;
+left:0;
+}
+
+.heart:after{
+left:75px;
+top:0;
+}
+
+@keyframes beat{
+0%{transform:scale(1) rotate(-45deg);}
+50%{transform:scale(1.1) rotate(-45deg);}
+100%{transform:scale(1) rotate(-45deg);}
+}
+
+/* Initials */
+
+.initials{
+position:absolute;
+transform:rotate(45deg);
+color:white;
+font-size:40px;
+font-weight:bold;
+left:35px;
+top:45px;
+}
+
+/* Message */
+
+.message{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:40px;
+color:#ff4da6;
+text-align:center;
+opacity:0;
+font-weight:bold;
+text-shadow:0 0 15px pink;
+}
+
+.showMessage{
+opacity:1;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px pink;}
+to{ text-shadow:0 0 30px #ff4da6;}
+}
+
+/* Falling hearts */
+
+.sparkle{
+position:absolute;
+color:pink;
+font-size:20px;
+animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100vh) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(100vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* Responsive */
+
+@media(max-width:600px){
+
+.heart{
+width:110px;
+height:110px;
+}
+
+.heart:before,
+.heart:after{
+width:110px;
+height:110px;
+}
+
+.heart:before{
+top:-55px;
+}
+
+.heart:after{
+left:55px;
+}
+
+.initials{
+font-size:30px;
+left:25px;
+top:32px;
+}
+
+.message{
+font-size:26px;
+}
+
+}
